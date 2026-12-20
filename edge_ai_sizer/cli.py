@@ -432,6 +432,19 @@ def _cmd_matrix(args: argparse.Namespace) -> int:
     return 0
 
 
+def _parse_context_k(raw: str) -> float:
+    text = raw.strip().lower()
+    if text.endswith("k"):
+        val = float(text[:-1])
+        if val <= 0:
+            raise argparse.ArgumentTypeError("context length must be > 0")
+        return val
+    val = float(text)
+    if val <= 0:
+        raise argparse.ArgumentTypeError("context length must be > 0")
+    return val / 1024.0 if val >= 1024 else val
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="edge-sizer",
@@ -466,7 +479,12 @@ def build_parser() -> argparse.ArgumentParser:
             default="INT4",
             help="Quantization scheme: FP16, INT8, INT4, MIXED_Q3 (default: INT4).",
         )
-        p.add_argument("--ctx", type=float, default=8.0, help="Context window in thousands of tokens (default: 8).")
+        p.add_argument(
+            "--ctx",
+            type=_parse_context_k,
+            default=8.0,
+            help="Context window in K tokens (e.g. 8, 32k) or raw tokens >=1024 (e.g. 32768). Default: 8.",
+        )
         p.add_argument(
             "--no-offload",
             action="store_true",
@@ -520,7 +538,12 @@ def build_parser() -> argparse.ArgumentParser:
         default="INT4",
         help="Quantization scheme: FP16, INT8, INT4, MIXED_Q3 (default: INT4).",
     )
-    p_mat.add_argument("--ctx", type=float, default=8.0, help="Context window in K tokens (default: 8).")
+    p_mat.add_argument(
+        "--ctx",
+        type=_parse_context_k,
+        default=8.0,
+        help="Context window in K tokens (e.g. 8, 32k) or raw tokens >=1024 (e.g. 32768). Default: 8.",
+    )
     p_mat.add_argument("--hw", default=None, help="Comma-separated subset of hardware IDs.")
     p_mat.add_argument("--models", default=None, help="Comma-separated subset of model IDs.")
     p_mat.add_argument(
