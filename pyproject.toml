@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "edge-ai-sizer"
+version = "0.1.0"
+description = "Zero-dependency CLI & library for sizing edge & sparse-MoE/PLE on-device AI memory budgets, decode throughput, and Edge BOM vs. Cloud API unit economics."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Lawrence Su" },
+]
+keywords = [
+    "edge-ai",
+    "on-device-ai",
+    "moe",
+    "mixture-of-experts",
+    "jetson",
+    "quantization",
+    "memory-sizing",
+    "llm-inference",
+    "unit-economics",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: System :: Hardware",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://www.lawrencesu.com/"
+"Interactive Web Estimator" = "https://www.lawrencesu.com/tools/edge-estimator.html"
+"Field Notes" = "https://www.lawrencesu.com/writing/"
+
+[project.scripts]
+edge-sizer = "edge_ai_sizer.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["edge_ai_sizer*"]
